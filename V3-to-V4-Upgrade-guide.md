@@ -164,7 +164,7 @@ has several different advantages like:
 * management of optional parameters
 * etc.
 
-Any parameter not available in the constructor, will force LabelTTF content rebuild. If it is a WebGL texture, the previous texture must be freed, create a new image, render the label, and create the texture from there. Clearly, not an easy operation which can impact performance.
+Any parameter not available in the constructor, will force LabelTTF content rebuild. If it is a WebGL texture, the previous texture must be freed, create a new image, render the label, and create the texture from there. Not an easy operation which can impact performance.
 
 The preferred LabelTTF constructor call would then be like in the following example, (though the V3 call style still works):
 
@@ -177,7 +177,7 @@ var label= new cc.LabelTTF( {
   text:"0", 
   font:"Arial",
   size:20, 
-  fillColor:"#f00"    // can't pass in constructor. Avoid building two labels.
+  fillColor:"#f00"    // can't pass in constructor. This avoids building two labels.
 });
 ```
 
@@ -192,8 +192,7 @@ Even though **you can still use the V3 LabelTTF constructor**, a MenuItemFont ob
 function (value, callback, target) 
 ```
 
-which allows only to define the label text. In order to change label attributes like font or size, either use MenuItemFont methods, which will rebuild the label for each call (bad idea), or make use of some static-like methods which will pre-set MenuItemFont's label object properties beforehand. Worst of all is that there's no modifier for each-and-all of the LabelTTF initializer properties.
-Both ideas are bad. So, we have modified MenuItemFont constructor to be like:
+which allows only to define the label text. In order to boost performance, use the new constructor syntax:
 
 ``` javascript
 // initializerObject is the same LabelTTF initializer object so you can pre-set all .
