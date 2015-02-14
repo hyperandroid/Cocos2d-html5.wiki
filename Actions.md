@@ -21,6 +21,7 @@ The list of available actions in V4 are:
 * Tint -> changes a Node Color.
 * Sequence -> contains other Actions, creating a separate Action timeline.
 * Property -> modifies an arbitrary numeric property not necessary belonging to a Node. For example, it can modify a sound volume.
+* Jump -> modifies a Node position and makes it jump.
 
 ## Action lifecycle
 
