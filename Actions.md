@@ -42,8 +42,8 @@ Expected callback functions are:
 
 * Start, End, Pause and Resume events: function( action, target )
 * Apply: function( action, target, value ). Value is an object of different types. For example:
-1) Point for ScaleAction, MoveAction, PathAction, number for RotateAction, AlphaAction, Color for TintAction, etc.
-2) Object for PropertyAction
+  + Point for ScaleAction, MoveAction, PathAction, number for RotateAction, AlphaAction, Color for TintAction, etc.
+  + Object for PropertyAction
 * Repeat: function( action, target, repetitionCount ). If a callback is set it will be called even for Actions that don't repeat with repetitionCount=1 (first call).
 
 The callbacks can be set like:
@@ -70,6 +70,20 @@ The system guarantees that callbacks can be set for any Action type, event insta
 For example, in a cc.CallFunc action, which does not have execution interval, the following callbacks will be called in a row: start -> apply -> repeat -> end
 
 ## Delay before and after
+
+The actions system allows to set a delay before and after the Action starts Applying. If the Action repeats, the delays will be reapplied. 
+This is interesting for setting Action pattern applications, and something that you can't do in previous engine's versions unless you create a Sequence, and add some filler actions before and after the expected Action.
+
+The methods:
+
+``` javascript
+// d parameter for delay values will be either in seconds or milliseconds depending on the selected time unit. 
+
+action.setDelay(d);
+action.setDelayAfterApplication(d);
+```
+
+@see ([Conventions](conventions.html)) about time units.
 
 ## PropertyAction
 
