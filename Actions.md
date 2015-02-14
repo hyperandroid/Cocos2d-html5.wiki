@@ -83,7 +83,7 @@ action.setDelay(d);
 action.setDelayAfterApplication(d);
 ```
 
-@see ([Conventions](conventions.html)) about time units.
+@see ([Conventions](Conventions)) about time units.
 
 ## PropertyAction
 
