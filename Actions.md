@@ -74,10 +74,11 @@ For example, in a cc.CallFunc action, which does not have execution interval, th
 The actions system allows to set a delay before and after the Action starts Applying. If the Action repeats, the delays will be reapplied. 
 This is interesting for setting Action pattern applications, and something that you can't do in previous engine's versions unless you create a Sequence, and add some filler actions before and after the expected Action.
 
-The methods:
+The following methods control delays:
 
 ``` javascript
-// d parameter for delay values will be either in seconds or milliseconds depending on the selected time unit. 
+// d parameter for delay values will be either in seconds or 
+// milliseconds depending on the selected time unit. 
 
 action.setDelay(d);
 action.setDelayAfterApplication(d);
@@ -85,9 +86,9 @@ action.setDelayAfterApplication(d);
 
 @see ([Conventions](Conventions)) about time units.
 
-## PropertyAction
-
 ## Action attributes
+
+
 
 ## Action composition
 
@@ -96,5 +97,7 @@ action.setDelayAfterApplication(d);
 ### Sequence and Spawn
 
 ### actionTo/actionBy (relative)
+
+## PropertyAction
 
 ## Action class hierarchy
