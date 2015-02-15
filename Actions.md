@@ -84,11 +84,53 @@ action.setDelay(d);
 action.setDelayAfterApplication(d);
 ```
 
-@see ([Conventions](Conventions)) about time units.
+_About time units see: ([Conventions](Conventions))._
 
 ## Action attributes
 
+In V4, the Actions system has been rebuilt from the ground up. In this implementation some Action types have been integrated as attributes of a base Action object. 
+The following Actions are now an Attribute:
 
+### cc.repeat
+
+``` javascript
+// V3 call:
+cc.repeat( cc.rotate( 1.5, 0, 360 ), 4 );
+
+// V4 call:
+cc.rotate( 1.5, 0, 360 ).
+    setRepeat( 4 );
+```
+
+### cc.repeatForever
+
+``` javascript
+// V3 call:
+cc.repeatForever( cc.rotate( 1.5, 0, 360 ), 4 );
+
+// V4 call:
+cc.rotate( 1.5, 0, 360 ).
+    setRepeatForever();
+```
+
+### cc.delayTime
+
+``` javascript
+
+// A common V3 delay usage scenario:
+cc.Sequence.create(actionBy2, cc.DelayTime.create(0.25), actionBy2.reverse())
+
+// V4
+cc.Sequence.create(actionBy2.setDelay(0.25), actionBy2.reverse())
+
+```
+
+* cc.speed
+* cc.easing
+* all cc.ease<*>
+* cc.callFunc
+
+## Reverse 
 
 ## Action composition
 
