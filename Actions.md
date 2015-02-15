@@ -188,11 +188,13 @@ var tog2 = cc.ToggleVisibility.create();
 var seq = cc.Sequence.create(move1, tog1, move2, tog2, move1.reverse());
 var action = cc.Repeat.create( cc.Sequence.create(seq, seq.reverse()), 3 );
 
+// V3
 // to have action inversely applied, you can either (duplicate Actions):
 var action_reverse = action.reverse();
 // to have both: action and its reverse applied:
 var sequence= cc.sequence( action, action.reverse() )
 
+// V4
 // or call:
 // to have action inversely applied (true=reverse, false=ping-pong):
 var action_reverse= action.setInterpolator( cc.action.Linear( true, false ) );
@@ -204,6 +206,8 @@ var sequence= action.setInterpolator(
 ```
 
 ## Chainable API
+
+Among all the changes made to Cocos2d-html5 V4 Actions, one of the most interesting ones is a new Action definition API.
 
 ### Sequence and Spawn
 
