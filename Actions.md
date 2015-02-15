@@ -88,7 +88,7 @@ _About time units see: ([Conventions](Conventions))._
 
 ## Action attributes
 
-In V4, the Actions system has been rebuilt from the ground up. In this implementation some Action types have been integrated as attributes of a base Action object. 
+In V4, the Actions system has been rebuilt from the ground up. In this implementation some Action types have been integrated as attributes of a base Action object. Conceptually, these Actions are understandable more as an attribute than an Action acting on  another Action.
 The following Actions are now an Attribute:
 
 ### cc.repeat
@@ -122,13 +122,57 @@ cc.Sequence.create(actionBy2, cc.DelayTime.create(0.25), actionBy2.reverse())
 
 // V4
 cc.Sequence.create(actionBy2.setDelay(0.25), actionBy2.reverse())
-
 ```
 
-* cc.speed
-* cc.easing
-* all cc.ease<*>
-* cc.callFunc
+### cc.speed
+
+``` javascript
+
+// V3 call:
+cc.speed( cc.rotation( 1.5, 0, 360 ), .5 );
+
+// V4
+cc.rotation( 1.5, 0, 360 ).
+    setSpeed( 0.5 );
+```
+
+### cc.callFunc
+
+``` javascript
+
+// V3 call:
+cc.sequence( cc.rotation( 1.5, 0, 360 ), cc.callFunc( function() {
+    ...
+});
+
+// V4
+cc.rotation( 1.5, 0, 360 ).onEnd( function() {
+    ...
+} );
+```
+
+As you can see, there's no need to create a new Action, and to pack different actions in a Sequence to have the callback called when the rotation Action ends.
+
+### All cc.ease<*>
+
+This is an important different approach in V4 than V3. Easing has been promoted to a different Object, a cc.action.Interpolator instead of an Action. Thus, Actions have an attribute of Interpolator type.
+Some features of an Interpolator object is that they can be inverted, and/or have an Action applied in a ping-pong. The ping-pong effect could be:
+
+``` javascript
+
+// V3
+cc.sequence( cc.rotateBy( 2, 0, 360 ), cc.rotateBy( 2, 360, 0 ) );
+// or another very common idiom:
+cc.sequence( cc.rotateBy( 2, 0, 360 ), cc.rotateBy( 2, 0, 360 ).reverse() );
+
+// V4. false means: not inverted. true means: ping-pong effect.
+cc.rotateBy( 2, 0, 360 ).
+    setInterpolator( cc.action.LinearInterpolator( false, true ) );
+
+// both code blocks give the same results.
+// V4 code has many advantages, like that there's no need to duplicate or reverse the action.
+
+```
 
 ## Reverse 
 
