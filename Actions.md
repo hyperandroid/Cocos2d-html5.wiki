@@ -167,7 +167,7 @@ cc.sequence( cc.rotateBy( 2, 0, 360 ), cc.rotateBy( 2, 0, 360 ).reverse() );
 
 // V4. false means: not inverted. true means: ping-pong effect.
 cc.rotateBy( 2, 0, 360 ).
-    setInterpolator( cc.action.LinearInterpolator( false, true ) );
+    setInterpolator( cc.action.Linear( false, true ) );
 
 // both code blocks give the same results.
 // V4 code has many advantages, like that there's no need to duplicate or reverse the action.
@@ -176,7 +176,32 @@ cc.rotateBy( 2, 0, 360 ).
 
 ## Reverse 
 
-## Action composition
+Until V4, the way of reversing an Action, either Instant, Interval, Sequence or Spawn was to call reverse(), which actually built a new Action, and internally had to apply some complex logic to apply values in reverse order.
+On the other hand, in V4 we realized there's no need to build new Actions, and modify the application parameters, but rather, apply the Action in reverse time order. To do so, cc.ease actions have been rebuilt as independent objects with reversing capabilities. This new approach is more maintainable and memory efficient.
+
+``` javascript
+
+var move1 = cc.MoveBy.create(3, cc.p(250, 0));
+var move2 = cc.MoveBy.create(3, cc.p(0, 50));
+var tog1 = cc.ToggleVisibility.create();
+var tog2 = cc.ToggleVisibility.create();
+var seq = cc.Sequence.create(move1, tog1, move2, tog2, move1.reverse());
+var action = cc.Repeat.create( cc.Sequence.create(seq, seq.reverse()), 3 );
+
+// to have action inversely applied, you can either (duplicate Actions):
+var action_reverse = action.reverse();
+// to have both: action and its reverse applied:
+var sequence= cc.sequence( action, action.reverse() )
+
+// or call:
+// to have action inversely applied (true=reverse, false=ping-pong):
+var action_reverse= action.setInterpolator( cc.action.Linear( true, false ) );
+// action_reverse and action are the same action.
+
+// to have both: action applied and its reverse applied:
+var sequence= action.setInterpolator( 
+    cc.action.Linear( false, true ) );
+```
 
 ## Chainable API
 
