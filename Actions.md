@@ -208,7 +208,7 @@ var sequence= action.setReversed();
 
 ## Chainable API
 
-In V4 Node objects come with some advanced API features like `enumerateChildren` or a new Action definition API.
+In V4 Node objects come with some advanced API features like `enumerateChildren` or a new Action definition API. The reason behind this is to enforce serialization.
 
 The method `Node.startActionChain()` create an ActionChainContext object which allows for more compact action syntax like:
 
@@ -287,6 +287,14 @@ A `.actionSequence()` call creates a equivalent to a V3 `cc.sequence`. To make i
 V3 API makes clear distinction between relative and absolutely applied Actions. 
 In the chainable API this is stated by calling `.setRelative(bool)`.
 
+### serialization
+
+TBD
+
 ## PropertyAction
 
+TBD
+
 ## Action class hierarchy
+
+TBD
