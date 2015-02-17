@@ -174,6 +174,8 @@ cc.rotateBy( 2, 0, 360 ).
 
 ```
 
+** Important to note is that interpolators should not be applied to Sequences.
+
 ## Reverse 
 
 Until V4, the way of reversing an Action, either Instant, Interval, Sequence or Spawn was to call reverse(), which actually built a new Action, and internally had to apply some complex logic to apply values in reverse order.
@@ -201,17 +203,89 @@ var action_reverse= action.setInterpolator( cc.action.Linear( true, false ) );
 // action_reverse and action are the same action.
 
 // to have both: action applied and its reverse applied:
-var sequence= action.setInterpolator( 
-    cc.action.Linear( false, true ) );
+var sequence= action.setReversed();
 ```
 
 ## Chainable API
 
-Among all the changes made to Cocos2d-html5 V4 Actions, one of the most interesting ones is a new Action definition API.
+In V4 Node objects come with some advanced API features like `enumerateChildren` or a new Action definition API.
+
+The method `Node.startActionChain()` create an ActionChainContext object which allows for more compact action syntax like:
+
+``` javascript
+
+// V4
+
+n.startActionChain().
+    actionSequence().
+        setRepeatForever().
+        onEnd( function() {
+            console.log("end");
+        }).
+        actionRotate().
+            to(180).
+            setRelative(true).
+            setDuration(1).
+        actionScale().
+            to( {x:0, y:1 }).
+            setRelative(true).
+            setDuration(1.5).
+        actionScale().
+            to( {x:1, y:1}).
+            setRelative(true).
+            setDuration(1.5).
+        actionTint().
+            to( {r: -.5, g: -.5, b: -.5 } ).
+            setRelative(true).
+            setDuration( 2).
+    endSequence();
+
+// code equivalent to V3
+
+var r = cc.repeat(cc.rotateBy(2, 180), 1);
+var s00 = cc.scaleBy(1.5, 0, 1);
+var s01 = cc.scaleBy(1.5, 1, 1);
+var seq0 = cc.sequence(r, s00, s01, cc.tintBy(2, -128,-128,-128));
+
+```
+
+There's an option to work on Sequences like:
+
+``` javascript
+
+n.startActionChain().
+        actionRotate().
+            to(180).
+            setRelative(true).
+            setDuration(1).
+        then().
+        actionScale().
+            to( {x:0, y:1 }).
+            setRelative(true).
+            setDuration(1.5).
+        then().
+        actionScale().
+            to( {x:1, y:1}).
+            setRelative(true).
+            setDuration(1.5).
+        then().
+        actionTint().
+            to( {r: -.5, g: -.5, b: -.5 } ).
+            setRelative(true).
+            setDuration( 2).
+```
+
+The `then()` call chains actions, deferring the start time to the correct execution time based on action's duration and delay before/after application.
 
 ### Sequence and Spawn
 
+In this API, unless a `then()` call is made the result is equivalent to a V3 `cc.Spawn` Action type.
+A `.actionSequence()` call creates a equivalent to a V3 `cc.sequence`. To make it behave as a cc.sequence or cc.spawn, you can call `.setSequence(boolean)`.
+
 ### actionTo/actionBy (relative)
+
+V3 API makes clear distinction between relative and absolutely applied Actions. 
+In the chainable API this is stated by calling `.setRelative(bool)`.
 
 ## PropertyAction
 
