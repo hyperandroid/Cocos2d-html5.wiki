@@ -312,11 +312,7 @@ The `then()` call chains actions, deferring the start time to the correct execut
 Another what to initialize an Action, is by using their initializer object. In order to be fully serializable, each action (and mostly each object) has an initializer object, a companion JSON object which can be passed to constructor functions (one of the reasons to enforce single parameter constructors in V4) or saved from objects. For example:
 
 ``` javascript
-
-node.runAction(Action.parse({
-    
-});
-
+node.runAction(cc.action.ParseAction( <ActionInitializer object instance> ));
 ```
 
 ### Sequence and Spawn
@@ -362,7 +358,120 @@ var seq2 = cc.action.ParseAction(
 
 ## PropertyAction
 
-TBD
+Though all Action object types could be reduced to a `PropertyAction` object, for performance reasons they have been promoted to independent objects. Precisely, we avoid to call functions in object hash-mode like (someone shed some light on whether this is true or not):
+
+``` javascript
+// avoid
+obj[property]= .5;
+
+// in favor of
+obj.property= .5;
+```
+
+On the other hand, If you want an action to act on an arbitrary object's property, this is the kind of object you are looking for. The `PropertyAction` object, receives arbitrary objects in the `from` and `to` action fields. This action interpolates values defined in the `from` field up to a matching value in the `to` field. For example:
+
+``` javascript
+
+// this code will interpolate 'x' property in an arbitrary object from 5 to 10.
+
+var pa0:cc.action.PropertyAction = new PropertyAction({
+    duration: 2,
+    from: {
+        x: 5
+    },
+    to: {
+        x: 10
+    }
+});
+
+var obj = {
+    x: 0
+};
+```
+
+The `PropertyAction` will be smart enough to infer missing `from` or `to` properties declaration.
+For example:
+
+``` javascript
+
+// this code will infer missing from and/or to property. 
+// The value is set when the action is initialized for a given target object
+
+var pa0:cc.action.PropertyAction = new PropertyAction({
+    duration: 2,
+    to: {
+        x: 10
+    }
+});
+
+var obj0 = {
+    x: 1
+};
+
+var pa1:cc.action.PropertyAction = new PropertyAction({
+    duration: 2,
+    from: {
+        x: 3
+    }
+});
+
+var obj1 = {
+    x: 10
+};
+
+// by the time pa0.step( delta, obj0 ) is called, x initial value will be initialized to 1.
+// by the time pa1.step( delta, obj1 ) is called, x final value will be initialized to 10.
+```
+
+Finally, the `PropertyAction` object is a very powerful beast. It can interpolate more than one property:
+
+``` javascript 
+
+// a call to pa0.step(2, obj) will give obj.x= 100, obj.y= 10
+
+var pa0:cc.action.PropertyAction = new PropertyAction({
+    duration: 2,
+    from : {
+        y:7
+    },
+    to: {
+        x: 10
+    }
+});
+
+var obj = {
+    x: 100,
+    y: 200
+};
+```
+
+And will also be able to act on deep nested properties:
+
+``` javascript
+
+
+var pa0:cc.action.PropertyAction = new PropertyAction({
+    duration: 2,
+    from : {
+        "p0.y":7
+    },
+    to: {
+        "p1.x": 10
+    }
+});
+
+var obj = {
+    p0 : {
+        x: 100,
+        y: 0
+    },
+    p1 : {
+        x: 0,
+        y: 200
+    }
+};
+
+```
 
 ## Action class hierarchy
 
