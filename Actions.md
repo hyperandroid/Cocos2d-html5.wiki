@@ -12,39 +12,39 @@ The V4 actions implementation, though **100% backwards compatible with Cocos2d-h
 
 The list of available actions in V4 are:
 
-* Alpha -> modifies transparency.
-* Animate -> modifies a Sprite SpriteFrame.
-* Move -> moves a Node across a line.
-* Path -> moves a Node across a complex path. Optionally can tangentially rotate the Node.
-* Rotate -> changes a Node rotation angle.
-* Scale -> changes a Node scale.
-* Tint -> changes a Node Color.
-* Sequence -> contains other Actions, creating a separate Action timeline.
-* Property -> modifies an arbitrary numeric property not necessary belonging to a Node. For example, it can modify a sound volume.
-* Jump -> modifies a Node position and makes it jump.
+* Alpha (`cc.action.AlphaAction`): modifies transparency.
+* Animate (`cc.action.AnimateAction`): modifies a Sprite SpriteFrame.
+* Move (`cc.action.MoveAction`): moves a Node across a line.
+* Path (`cc.action.PathAction`): moves a Node across a complex path. Optionally can tangentially rotate the Node.
+* Rotate (`cc.action.RotateAction`): changes a Node rotation angle.
+* Scale (`cc.action.ScaleAction`): changes a Node scale.
+* Tint (`cc.action.TintAction`): changes a Node Color.
+* Sequence (`cc.action.SequenceAction`): contains other Actions, creating a separate Action timeline. Contained actions can happen sequential or concurrently.
+* Property (`cc.action.PropertyAction`): modifies an arbitrary numeric property not necessary belonging to a Node. For example, it can modify a sound volume.
+* Jump (`cc.action.JumpAction`): modifies a Node position and makes it jump.
 
-All this actions are the equivalent to V3 ActionInterval action types. 
-In V4, there's no difference between Instant and Interval actions. An Instant action is an Zero length Interval action.
-To chain Actions and for example intercalate function calls, We have introduced full Action lifecycle.
+All this actions are the equivalent to V3 `cc.ActionInterval` action types. 
+In V4, there's no difference between Instant and Interval actions. An Instant action is an Zero-length Interval action.
+For example to chain Actions and intercalate function calls, We have introduced full Action lifecycle.
 
 ## Action lifecycle
 
-Action expose full lifecycle as follows:
+Action expose full lifecycle events as follows:
 
-* start -> called when the action first fires.
-* end -> called when the action finishes. Actions flagged with setRepeatForever don't end unless explicitly stopped.
-* repeat -> fired each time the action repeats. (what did you expect !??!?!)
-* apply -> fired each time the Action modifies a node. The callback will receive the value that has just been set for a Node or Object (if it is a PropertyAction).
-* pause
-* resume
+* start: called when the action first fires. Repeating actions will call this event only once.
+* end: called when the action finishes. Actions flagged with setRepeatForever don't end unless explicitly stopped.
+* repeat: fired each time the action repeats.
+* apply: fired each time the Action modifies an object (Node or other). The callback will receive the value that has just been set for the properties the action modifies. For example for a `cc.action.RotationAction` (or `cc.rotate`) the currently set rotation angle will be notified.
+* pause.
+* resume.
 
 Expected callback functions are:
 
-* Start, End, Pause and Resume events: function( action, target )
-* Apply: function( action, target, value ). Value is an object of different types. For example:
-  + Point for ScaleAction, MoveAction, PathAction, number for RotateAction, AlphaAction, Color for TintAction, etc.
+* Start, End, Pause and Resume events: `function( action, target )`
+* Apply: `function( action, target, value )`. Value is an object of different types. For example:
+  + Point for ScaleAction, MoveAction, PathAction, number for RotateAction, AlphaAction, `cc.math.Color` for TintAction, etc.
   + Object for PropertyAction
-* Repeat: function( action, target, repetitionCount ). If a callback is set it will be called even for Actions that don't repeat with repetitionCount=1 (first call).
+* Repeat: `function( action, target, repetitionCount )`. If a callback is set it will be called even for Actions that don't repeat with repetitionCount=1 (first call).
 
 The callbacks can be set like:
 
@@ -61,18 +61,33 @@ var action= cc.scaleBy( 2, 1.5, 3 ).
         ...
     }).
     onApply( function( action, node, valueSet ) {
-        // scale will call onApply with a cc.math.Point object.
+        // scale will receive a `cc.math.Point` object in the valueSet parameter.
     });
 
 ```
 
-The system guarantees that callbacks can be set for any Action type, event instant Actions like cc.CallFunc and that all callback functions will be called. 
-For example, in a cc.CallFunc action, which does not have execution interval, the following callbacks will be called in a row: start -> apply -> repeat -> end
+The Action lifecycle can be applied to V3 style actions. The system guarantees that callbacks can be set for any Action type, event instant Actions like cc.CallFunc and that all callback functions will be called. 
+For example, in a `cc.CallFunc` action, which does not have execution interval, the following callbacks will be called in a row: start -> apply -> repeat -> end
 
 ## Delay before and after
 
 The actions system allows to set a delay before and after the Action starts Applying. If the Action repeats, the delays will be reapplied. 
-This is interesting for setting Action pattern applications, and something that you can't do in previous engine's versions unless you create a Sequence, and add some filler actions before and after the expected Action.
+
+``` javascript
+
+// V3
+cc.sequence(
+   cc.delay( 0.5 ),
+   cc.rotate( 2, 0, 360 )
+);
+
+// V4
+cc.rotate( 2, 0, 360 ).
+   setDelay( 0.5 );
+
+// V3 = 3 actions, V4= 1 action.
+
+```
 
 The following methods control delays:
 
@@ -88,7 +103,7 @@ _About time units see: ([Conventions](Conventions))._
 
 ## Action attributes
 
-In V4, the Actions system has been rebuilt from the ground up. In this implementation some Action types have been integrated as attributes of a base Action object. Conceptually, these Actions are understandable more as an attribute than an Action acting on  another Action.
+In V4, the Actions system has been rebuilt from the ground up. In this implementation some Action types have been integrated as attributes of a base Action object. Conceptually, these Actions are understandable more as an attribute than an Action acting on another Action.
 The following Actions are now an Attribute:
 
 ### cc.repeat
@@ -155,26 +170,43 @@ As you can see, there's no need to create a new Action, and to pack different ac
 
 ### All cc.ease<*>
 
-This is an important different approach in V4 than V3. Easing has been promoted to a different Object, a cc.action.Interpolator instead of an Action. Thus, Actions have an attribute of Interpolator type.
-Some features of an Interpolator object is that they can be inverted, and/or have an Action applied in a ping-pong. The ping-pong effect could be:
+This is an important different approach in V4 than V3. Easing has been promoted to a different Object, a `cc.action.TimeInterpolator` instead of an Action. Thus, Actions have an attribute of TimeInterpolator type which is just an interface of an object which is callable with a time parameter, and a reverse function that gets a reversed TimeInterpolator:
+
+``` typescript
+export interface TimeInterpolator {
+        (time:number) : number;
+
+        /**
+         * Reverse the interpolator instance.
+         */
+        reverse() : TimeInterpolator;
+    }
+```
+
+Some features of an Interpolator object is that they can be inverted, and/or have an Action applied in a ping-pong fashion. The ping-pong effect could be:
 
 ``` javascript
 
 // V3
 cc.sequence( cc.rotateBy( 2, 0, 360 ), cc.rotateBy( 2, 360, 0 ) );
 // or another very common idiom:
-cc.sequence( cc.rotateBy( 2, 0, 360 ), cc.rotateBy( 2, 0, 360 ).reverse() );
+var rot= cc.rotateBy( 2, 0, 360 ),
+cc.sequence( rot, rot.reverse() );
 
 // V4. false means: not inverted. true means: ping-pong effect.
 cc.rotateBy( 2, 0, 360 ).
     setInterpolator( cc.action.Linear( false, true ) );
+
+// or
+
+cc.rotateBy( 2, 0, 360 ).pingpong();
 
 // both code blocks give the same results.
 // V4 code has many advantages, like that there's no need to duplicate or reverse the action.
 
 ```
 
-** Important to note is that interpolators should not be applied to Sequences.
+** Important to note is that interpolators should not be applied to root Sequences, that is , top level sequence Actions. This is due to the fact that Action sequences have a lifecycle an interpolator different than linear will break.
 
 ## Reverse 
 
@@ -276,6 +308,16 @@ n.startActionChain().
 ```
 
 The `then()` call chains actions, deferring the start time to the correct execution time based on action's duration and delay before/after application.
+
+Another what to initialize an Action, is by using their initializer object. In order to be fully serializable, each action (and mostly each object) has an initializer object, a companion JSON object which can be passed to constructor functions (one of the reasons to enforce single parameter constructors in V4) or saved from objects. For example:
+
+``` javascript
+
+node.runAction(Action.parse({
+    
+});
+
+```
 
 ### Sequence and Spawn
 
