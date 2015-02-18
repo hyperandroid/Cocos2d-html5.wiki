@@ -1,7 +1,7 @@
 # Actions
 
-Actions (cc.action.Action) are Node state modifiers. For example, Actions change a Node position by making it traverse a path, or can animate its scale or color. 
-The V4 actions implementation, though **100% backwards compatible with Cocos2d-html5 V2 and V3**, offers some advantages among which you could find:
+Actions (cc.action.Action) are general object state modifiers. For example, Actions change a Node position by making it traverse a path, or can animate its scale or color, or can modify an Audio volume.
+The V4 actions implementation, which is **100% backwards compatible with Cocos2d-html5 V2 and V3**, offers some advantages compared to V3 among which you could find:
 
 * New chainable API.
 * Full Action lifecycle exposure.
@@ -470,9 +470,9 @@ var obj = {
         y: 200
     }
 };
-
 ```
 
 ## Action class hierarchy
 
-TBD
+The Action hierarchy compared to V3, has been over simplified. V4 API enforces composability instead of extension, and thus, the Action object hierarchy is that all Action types extends from an abstract Action object: cc.action.Action. 
+Therefore, the object hierarchy for actions is flat, where concrete Actions like `cc.action.RotateAction` only override a few methods, basically to initialize itself.
