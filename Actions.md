@@ -331,7 +331,34 @@ In the chainable API this is stated by calling `.setRelative(bool)`.
 
 ### serialization
 
-TBD
+The Actions subsystem is fully serializable throughout the contract:
+
+``` javascript
+
+getInitializer();             // returns an XXXXActionInitializer instance.
+__createFromInitializer();    // called internally from deserializer.
+```
+
+Thus code like the following:
+
+``` javascript
+var r = cc.repeat(cc.rotateBy(2, 180), 1);
+var s00 = cc.scaleBy(1.5, 0, 1);
+var s01 = cc.scaleBy(1.5, 1, 1);
+var seq0 = cc.sequence(r, s00, s01, cc.tintBy(2, -128, -128, -128));
+var seq1 = seq0.reverse();
+seq = cc.repeatForever(cc.sequence(seq0, seq1));
+
+
+var seq2 = cc.action.ParseAction(
+    JSON.parse(
+        JSON.stringify( seq.getInitializer(), null, 2 ) 
+    )
+);
+
+// seq deep equals seq2
+
+```
 
 ## PropertyAction
 
