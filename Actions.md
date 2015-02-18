@@ -1,6 +1,6 @@
 # Actions
 
-Actions (cc.action.Action) are general object state modifiers. For example, Actions change a Node position by making it traverse a path, or can animate its scale or color, or can modify an Audio volume.
+Actions (cc.action.Action) are general object state modifiers though more commonly are used to change Node properties in a timely manner. For example, Actions can change a Node position by making it traverse a path for two seconds, or can animate its scale or color. But more generally act on any object, so they also can modify an Audio volume.
 The V4 actions implementation, which is **100% backwards compatible with Cocos2d-html5 V2 and V3**, offers some advantages compared to V3 among which you could find:
 
 * New chainable API.
