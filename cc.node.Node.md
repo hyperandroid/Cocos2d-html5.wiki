@@ -35,6 +35,15 @@ Nodes can have input routed to them, in a rich variety of different events for t
 * `enableEvents( bool )`
 * `enablePriorityEvents( enable:bool, priority:number )`
 
+Input will be routed to Nodes first for nodes that have input enabled with priority, and then, in an in-order traversal of the scene-graph order generated tree by calling enableEvents.
+
+A Node can register interest for the following events:
+
+* Mouse: mouseover, mouseout, mousedown, mouseup, mousemove, mousedrag, mouseclick, doubleclick.
+* Touch: touchover, touchout, touchstart, touchmove, touchend.
+
+_The events touchover and touchout, are Cocos2d specific. They are sent to nodes when there's an active touch event and it hovers a Node._
+
 ## Naming and tagging
 Naming and tagging is important for Node identification. These are the available methods:
 
