@@ -73,16 +73,28 @@ These methods control such operations:
 * `stopActionByTag( tag )`
 * `stopAllActions()`
 
-Scheduling Tasks
+## Scheduling Tasks
+A node can schedule a period call to its update method. This method will receive the elapsed time between consecutive calls. It can be scheduled normally, or with priority, so that a given Node's `update` method can be called before others. Update method scheduler is managed by the methods:
 
-update( delta:number )
-scheduleUpdateWithPriority( priority : number )
-scheduleUpdate()
-unscheduleUpate()
+* `update( delta:number )`
+* `scheduleUpdateWithPriority( priority : number )`
+* `scheduleUpdate()`
+* `unscheduleUpate()`
 
-schedule( callback_fn:SchedulerTaskCallback, interval:number, repeat:number=, delay:number= )
-scheduleOnce(callback_fn:SchedulerTaskCallback, delay:number)
-unschedule(callback_fn:SchedulerTaskCallback)
-unscheduleAllCallbacks()
-pause()
-resume()
+Additionally, other tasks can be executed on the scheduler and bound to a Node. These method manage such features:
+
+* `schedule( callback_fn:SchedulerTaskCallback, interval:number, repeat:number=, delay:number= )`
+* `scheduleOnce(callback_fn:SchedulerTaskCallback, delay:number)`
+* `unschedule(callback_fn:SchedulerTaskCallback)`
+* `unscheduleAllCallbacks()`
+
+The scheduled tasks can be paused and resumed too:
+
+* `pause()`
+* `resume()`
+
+## Drawing
+All nodes have visual drawing capabilities. While the base Node type only draws a rectangle filled with the color set by calling `setColor`. It is important to note the draw method receives a RenderingContext object though which allows advanced drawing capabilities per Node. The RenderingContext is implemented in Canvas and WebGL and offers consistent rendering between both technologies.
+Building new types of Nodes will mostly be a matter of overriding the draw method:
+
+* `draw( ctx:RenderingContext )`
