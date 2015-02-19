@@ -4,9 +4,10 @@
 * [Conventions](Conventions)
 * [Nodes](Nodes)
   + [Node](cc.node.Node)
+  + [Sprite](cc.node.Sprite)
+  + [FastSprite](cc.node.FastSprite)
   + [Scene](cc.node.Scene)
   + [Director](cc.node.Director)
-  + [FastSprite](cc.node.FastSprite)
 * [Actions](Actions)
 * Path
 * Locale
