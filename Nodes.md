@@ -19,12 +19,13 @@ A Node can schedule an undefined amount of Action objects as well as tasks on it
 
 Visually, nodes can have three different attributes:
 
-* Color. Which tints images and solid colors.
-* Alpha. Which modifies node's transparency. Transparency can be cascaded, meaning the transparency can propagate down the node's hierarchy.
-* Alpha blend. Which modifies blending parameters (affects how colos compose when mixed).
+* Color. Which tints images and solid colors. `setColor()`
+* Alpha. Which modifies node's transparency. Transparency can be cascaded, meaning the transparency can propagate down the node's hierarchy. `setAlpha()` or `setOpacity`.
+* Alpha blend. Which modifies blending parameters (affects how colos compose when mixed). `setBlendFunc( src, dst)` or `setCompositeOperation( cc.render.CompositeOperation )`.
 
 Finally, nodes can have a transformation applied. For example, they can be rotated, scaled and/or translated. Other types of nodes (like sprites) can be for example flipped.
 The V4 implementation offers two different transformation anchors:
 * position anchor, which affects how nodes are placed on the screen.
 * transformation anchor, which affects how nodes are rotated and/or scaled.
 These transformations apply hierarchically. For example a node translated will affect all its children position.
+Methods like `rotate(r)`, `scale(x,y)`, `x`, `y`, `rotation`, `scaleX`, `scaleY`, etc. will affect a lazily calculated local and global transformation matrices. 
