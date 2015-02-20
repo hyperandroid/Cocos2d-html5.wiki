@@ -348,7 +348,9 @@ seq = cc.repeatForever(cc.sequence(seq0, seq1));
 
 var seq2 = cc.action.ParseAction(
     JSON.parse(
-        JSON.stringify( seq.getInitializer(), null, 2 ) 
+        JSON.stringify( 
+            // getInitializer will serialize out the SequenceAction
+            seq.getInitializer(), null, 2 ) 
     )
 );
 
@@ -374,7 +376,7 @@ On the other hand, If you want an action to act on an arbitrary object's propert
 
 // this code will interpolate 'x' property in an arbitrary object from 5 to 10.
 
-var pa0:cc.action.PropertyAction = new PropertyAction({
+var pa0= new cc.action.PropertyAction({
     duration: 2,
     from: {
         x: 5
@@ -397,7 +399,7 @@ For example:
 // this code will infer missing from and/or to property. 
 // The value is set when the action is initialized for a given target object
 
-var pa0:cc.action.PropertyAction = new PropertyAction({
+var pa0= new cc.action.PropertyAction({
     duration: 2,
     to: {
         x: 10
@@ -408,7 +410,7 @@ var obj0 = {
     x: 1
 };
 
-var pa1:cc.action.PropertyAction = new PropertyAction({
+var pa1= new cc.action.PropertyAction({
     duration: 2,
     from: {
         x: 3
@@ -429,7 +431,7 @@ Finally, the `PropertyAction` object is a very powerful beast. It can interpolat
 
 // a call to pa0.step(2, obj) will give obj.x= 100, obj.y= 10
 
-var pa0:cc.action.PropertyAction = new PropertyAction({
+var pa0 = new cc.action.PropertyAction({
     duration: 2,
     from : {
         y:7
@@ -450,7 +452,7 @@ And will also be able to act on deep nested properties:
 ``` javascript
 
 
-var pa0:cc.action.PropertyAction = new PropertyAction({
+var pa0 = new cc.action.PropertyAction({
     duration: 2,
     from : {
         "p0.y":7
