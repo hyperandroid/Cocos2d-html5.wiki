@@ -30,7 +30,14 @@ cc.director.runScene( scene, new cc.TransitionFade(1.2) );
 * `pushScene( scene )`
 * `popScene( )`
 * `popToRootScene( ) // pop all scenes on the stack but one.`
-* `popToSceneStackLevel( level ) // pop all scenes until 'level' scenes keep in the stack.
+* `popToSceneStackLevel( level ) // pop all scenes until 'level' scenes keep in the stack.`
 
 ## Starting the animation
-The director is also responsible of starting the animation loop.
+The director is also responsible of starting the animation loop. When the first scene is executed, the animation loop starts automatically, and ends automatically when no scene is present.
+The methods that control explicitly the animation loop are:
+
+* `StartAnimation()` or `resume()`
+* `endAnimation()` or `pause()`
+
+## Scene creation
+
