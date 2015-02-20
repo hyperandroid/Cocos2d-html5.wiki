@@ -4,7 +4,7 @@
 On average, there will be only Director instance. V3 of the engine imposed a limitation to only one Director, but V4 allows you to have multiple of them. The variable `cc.director` still exits, will point to the latest created Director object and has hence, been deprecated. 
 V4 is removing all statically accesible engine objects in favor of a more decoupled API.
 
-A `Director` object has a [Renderer](cc.render.Renderer object which exposes a (RenderingContext)[cc.render.RenderingContext]. This rendering context is a common interface implemented by a Canvas and a WebGL renderer. The rendering will be consistent across renderer where it makes sense. This rendering context will be sent down the line to every Node that executes the `visit( ctx )` method. This means that regardless the renderer set, every node will have a consistent way of drawing itself, with the same drawing capabilities across renderers.
+A `Director` object has a [Renderer](cc.render.Renderer) object which exposes a [RenderingContext](cc.render.RenderingContext). This rendering context is a common interface implemented by a Canvas and a WebGL renderer. The rendering will be consistent across renderer where it makes sense. This rendering context will be sent down the line to every Node that executes the `visit( ctx )` method. This means that regardless the renderer set, every node will have a consistent way of drawing itself, with the same drawing capabilities across renderers.
 
 ## Running scenes
 The `Director` is responsible for putting Scenes into play. 
