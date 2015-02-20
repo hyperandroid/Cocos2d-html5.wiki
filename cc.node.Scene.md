@@ -1,7 +1,7 @@
 # cc.node.Scene
 
 A `cc.node.Scene` object is **100% compatible with its V3 counterpart**.
-A Scene is a standalone animation element managed by a (cc.node.Director)[Director] object. Scenes are top level Node containers which among other things have:
+A Scene is a standalone animation element managed by a [cc.node.Director](Director) object. Scenes are top level Node containers which among other things have:
 
 * an ActionManager which handles its children Node actions and tasks.
 * is the top level Input element.
