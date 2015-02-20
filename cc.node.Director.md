@@ -40,4 +40,22 @@ The methods that control explicitly the animation loop are:
 * `endAnimation()` or `pause()`
 
 ## Scene creation
+Scenes, like other nodes, can be created just by calling its constructor: `new cc.node.Scene()`. The created Node (type Scene in this case) will have zero size. Unless a Resize Content policy has been set, you can make the Scene to have correct size by calling something like:
 
+``` javascript
+var scene= new cc.node.Scene();
+var director_size= cc.director.getWinSize();
+scene.setContentSize( director_size.width, director_size.height );
+```
+
+you can avoid all this code by letting the Director create the Scene. A call to `director.createScene()` will create a Scene with the correct size set. This call will only create the scene, not activate or added to run on the director.
+
+## Scheduler
+For decoupling purposes, ach `Scene` object has its own Scheduler and ActionManager. The director has its own scheduler, but no action manager, since Director objects don't have actions to execute.
+The Scheduler, acts at director level, and not on specific nodes. Thus, Director scheduling capabilities are:
+
+* `scheduleTask( task:cc.action.SchedulerQueueTask )`
+* `schedule(callback_fn:cc.action.SchedulerTaskCallback, interval:number, [optional] repeat:number, [optional] delay:number)`
+* `scheduleOnce(callback_fn:cc.action.SchedulerTaskCallback, delay:number)`
+* `unschedule(callback_fn:cc.action.SchedulerTaskCallback)`
+* `unscheduleAllCallbacks( [optional] target:Node)`
