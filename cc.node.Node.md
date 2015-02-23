@@ -48,9 +48,10 @@ The way for event callback registering will be:
 /**
  *
  * @param event {string} a event name.
- * @param callback {function( e:{cc.event.MouseInputManagerEvent} ) => boolean } a function which receives   
- *   a MouseInputManagerEvent object and returns a boolean. If returns true, the events is expected to 
- *   propagate to the next Node in the hierarchy (either priority or SceneGraphTree).  
+ * @param callback {function( e:{cc.event.MouseInputManagerEvent} )=>boolean} 
+ *   a function that receives a MouseInputManagerEvent object and returns 
+ *   a boolean. If returns true, the events is expected to propagate to 
+ *   the next Node in the hierarchy (either priority or SceneGraphTree).  
  */
 node.addEventListener( event, callback );
 ```
