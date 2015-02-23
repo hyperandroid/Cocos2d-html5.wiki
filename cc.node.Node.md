@@ -42,6 +42,19 @@ A Node can register interest for the following events:
 * Mouse: mouseover, mouseout, mousedown, mouseup, mousemove, mousedrag, mouseclick, doubleclick.
 * Touch: touchover, touchout, touchstart, touchmove, touchend.
 
+The way for event callback registering will be:
+
+``` javascript 
+/**
+ *
+ * @param event {string} a event name.
+ * @param callback {function( e:{cc.event.MouseInputManagerEvent} ) => boolean } a function which receives   
+ *   a MouseInputManagerEvent object and returns a boolean. If returns true, the events is expected to 
+ *   propagate to the next Node in the hierarchy (either priority or SceneGraphTree).  
+ */
+node.addEventListener( event, callback );
+```
+
 _The events touchover and touchout, are Cocos2d specific. They are sent to nodes when there's an active touch event and it hovers a Node._
 
 ## Naming and tagging
