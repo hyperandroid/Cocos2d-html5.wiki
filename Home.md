@@ -25,7 +25,7 @@
   + Loader
   + Asset Manager
   + Texture Packer
-  + Sprite Fonts
+  + [Sprite Fonts](cc.plugin.font.SpriteFont)
   + Layout
 * Widgets
   + Button
