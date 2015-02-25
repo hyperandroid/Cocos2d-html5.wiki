@@ -36,9 +36,9 @@ This y-axis direction, is natural for WebGL/OpenGL, but for a Canvas object, the
 
 ``` javascript
     // make the y-axis point upwards (default)
-    cc.render.RENDER_ORIGIN="bottom";
+    cc.render.RENDER_ORIGIN=cc.render.ORIGIN_BOTTOM;
     // make the y-axis point downwards
-    cc.render.RENDER_ORIGIN="top";
+    cc.render.RENDER_ORIGIN=cc.render.ORIGIN_TOP;
 ```
 
 All drawing operations like SpriteFonts, Sprites, etc. will take this convention into account.
