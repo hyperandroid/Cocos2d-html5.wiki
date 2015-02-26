@@ -23,7 +23,7 @@
 * Modules
   + Audio
   + Loader
-  + Asset Manager
+  + [Asset Manager](cc.plugin.asset.AssetManager)
   + Texture Packer
   + [Sprite Fonts](cc.plugin.font.SpriteFont)
   + Layout
