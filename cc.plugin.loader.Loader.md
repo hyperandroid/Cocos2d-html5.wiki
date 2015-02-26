@@ -35,7 +35,7 @@ Since a ResourceLoader object is created for each resource type, extending the l
 
 constructor( url {string} );
 load( loaded {cc.plugin.loader.ResourceLoaderResourceOkCallback}, 
-      error {ResourceLoaderResourceErrorCallback} );
+      error  {cc.plugin.loader.ResourceLoaderResourceErrorCallback} );
 ```
 
 The `Loader` takes care of the choreography between loaders, resource loaders and callbacks.
@@ -91,10 +91,49 @@ The `Loader` needs an array of url resources to load and manage. When the Loader
 
 The string, is the resource id, by default, the whole url where the resource was loaded from. If there's 'prefix' set for the loader, the prefix will be part of the if too. 
 **The id can be forced to be something different. to do so, you can name resources like: url@id**.
-The object, is the result of the `ResouceLoader` created based on the resource extension. 
+
+The object, is what comes from the ResourceLoader object, image, text, json, etc.
 
 ### Callbacks
 
+Creating the `Loader` is the first step, and then a call like the following must be done:
 
+``` javascript
+startLoading( 
+    onEnd      {cc.plugin.loader.LoaderFinishedCallback}, 
+    onProgress {cc.plugin.loader.LoaderProgressCallback=}, 
+    onError    {cc.plugin.loader.LoaderErrorCallback} ) 
+```
 
+it is only mandatory to set the onEnd callback.
 
+* onEnd
+
+This callback receives a map object which binds the Resource id, with an object of any type, either an Image, JSON, AudioBuffer, etc. The signature of the callback is:
+
+``` javascript
+function( resources {Array<{ id {string}, value {object} >} )
+```
+
+* onProgress
+
+Invoked for each Resource, either loaded correctly or failed. Unlike onEnd, this callback will receive a `cc.plugin.loader.Resource` object which contains information of the url, type, status, etc.
+
+``` javascript
+function( 
+    resource {cc.plugin.loader.Resource}, 
+    index {number}, 
+    size {number}, 
+    errored {boolean}
+)
+```
+
+The progress callback will be invoked even for errored resources.
+
+* onError
+
+This callback will be invoked when an error occurs loading a Resource. `onProgress` callback will be called first. Like onProgress, a `cc.plugin.loader.Resource` is received. The callback signature is:
+
+``` javascript
+function( resource {cc.plugin.loader.Resource} )
+```
