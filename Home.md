@@ -21,8 +21,8 @@
   + Mouse/Touch
   + Keyboard
 * Modules
-  + Audio
-  + Loader
+  + [Audio](cc.plugin.audio.AudioManager)
+  + [Loader](cc.plugin.asset.Loader)
   + [Asset Manager](cc.plugin.asset.AssetManager)
   + Texture Packer
   + [Sprite Fonts](cc.plugin.font.SpriteFont)
