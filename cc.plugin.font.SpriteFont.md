@@ -150,4 +150,42 @@ spriteFont.setAsGlypthDesigner( spriteFrameId:string, fontDef:string ) :SpriteFo
 ```
 
 The `.fnt` file is build form a spriteFrame name, so before calling this method a Texture2D or Atlas must have been added to the `AssetManager` and the contents of the `.fnt` file.
-An initialization sequence could be (code from [http://hyperandroid.github.io/Cocos2d-html5/atlas.html](atlas.html) demo)
+An initialization sequence could be (code from [atlas demo](http://hyperandroid.github.io/Cocos2d-html5/atlas.html) demo):
+
+``` javascript
+
+// load resources
+function loadResources() {
+    AssetManager.load(
+            {
+                prefix : "../res/",
+                resources: [
+                    // load an image: 'arial-14' and identify it as 'arial'
+                    "arial-14.png@arial",   
+                    // load a .fnt file: 'arial-14.fnt' and identify it as 'arialfnt'
+                    "arial-14.fnt@arialfnt" 
+                ]
+            },
+            function onEnd(resources) {
+                initialize(resources);
+            }
+    );
+}
+
+function initialize( resources ) {
+
+    // Add the 'arial-14.png' image as a Texture2D, and create a SpriteFrame for it.
+    // Both the Texture and the SpriteFrame will be called 'arial'
+    AssetManager.addImage( resources['arial'], 'arial' );
+
+    var font= new cc.plugin.font.SpriteFont();
+    font.setAsGlypthDesigner( 'arial', 'arialfnt' );
+// or more compactly:
+    AssetManager.createSpriteFontFromGlypthDesigner( 
+        "arial14", "arial", resources['arialfnt'] 
+    );
+    
+```
+
+## Drawing text
+
