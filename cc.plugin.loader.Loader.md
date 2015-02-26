@@ -1,1 +1,100 @@
 # cc.plugin.loader.Loader
+
+The loader object is an asynchronous resource loader utility. Unlike in V3, the developer can build as much loader objects as needed. The `Loader` works based on resource file extension. Based on the file extension, a `ResourceLoader` suitable to understand what the file is, is created and delegated the responsibility of loading and interpreting resources. When the resource is loaded, of fails at loading, notifies the `Loader` object accordingly.
+
+The following extensions are recognized out-of-the-box:
+
+* ResourceLoaderAudioBuffer: mp3, ogg, wav
+* ResourceLoaderImage: jpg, jpeg, png
+* ResourceLoaderJSON: txt, json, fnt
+* ResourceLoaderXML: xml, plist
+
+New extension for new ResourceLoader types can be registered. 
+
+## Registering new extensions for a ResourceLoader:
+
+It is straightforward to associate an extension file with a `ResourceLoader` object type:
+
+``` javascript
+// register a ResourceLoaderXML for files with extension plist.
+cc.plugin.loader.registerLoaderForType(
+    "plist",
+    { 
+        type: "MAC Plist file", 
+        loader: function(url:string) { 
+            return new ResourceLoaderXML(url); 
+        } 
+    });
+```
+
+## New ResourceLoader types
+
+Since a ResourceLoader object is created for each resource type, extending the loaders ecosystem may seem interesting. To do so, an object with a method with the following signature must be created:
+
+``` javascript 
+
+constructor( url {string} );
+load( loaded {cc.plugin.loader.ResourceLoaderResourceOkCallback}, 
+      error {ResourceLoaderResourceErrorCallback} );
+```
+
+The `Loader` takes care of the choreography between loaders, resource loaders and callbacks.
+
+## Loader initialization
+
+The `Loader` object is created as follows:
+
+``` javascript
+var loader= new cc.plugin.loader.Loader( initializer );
+```
+
+The initializer is an object of type:
+
+``` javascript
+{
+    /**
+     * Optional common prefix to add to every resource uri before loading.
+     * @member cc.plugin.loader.LoaderInitializer#prefix
+     * @type {string=}
+     */
+    prefix : {string=};
+
+    /**
+     * Optional resource list.
+     * @member cc.plugin.loader.LoaderInitializer#resources
+     * @type {Array<string>=}
+     */
+     resources : {string[]=};
+}   
+```
+
+so a common Loader call could be:
+
+``` javascript
+var loader= new cc.plugin.loader.Load( {
+    prefix : "../res/",
+    resources: [
+        "map.png@map",
+        "map.json@map-atlas",
+        "grossini_family.png@grossini",
+        "grossini_family.plist@g-atlas",
+        "font.txt@font.txt",
+        "arial-14.png@arial",
+        "arial-14.fnt@arialfnt"
+    ]
+} );
+```
+
+### Resource URL format
+
+The `Loader` needs an array of url resources to load and manage. When the Loader ends doing its job, it returns a map of the form `map<string,object>`.
+
+The string, is the resource id, by default, the whole url where the resource was loaded from. If there's 'prefix' set for the loader, the prefix will be part of the if too. 
+**The id can be forced to be something different. to do so, you can name resources like: url@id**.
+The object, is the result of the `ResouceLoader` created based on the resource extension. 
+
+### Callbacks
+
+
+
+
