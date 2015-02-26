@@ -202,7 +202,7 @@ node.draw= function( ctx ) {
 };
 ```
 
-For performance reasons, there three different methods to draw text:
+For performance reasons, there three different methods to draw text, and one to draw text in a rect with alignment hints:
 
 ### drawTextLine( ctx {RenderingContext}, text {string}, x {number}, y {number} );
 
@@ -230,20 +230,20 @@ Calling this method with a different rect, will make the text flow and conform t
 
 There are several different methods to get the size of a string if drawn with the `SpriteFont`.
 
-### getStringWidth( text:string ) => number
+### getStringWidth( text:string ) : number
 
-This method gets the width of a string. Characters not present in the font won't be accounted.
+This method gets the width of a string. Characters not present in the font won't be accounted. The text won't be divided by like feed characters.
 
-### getLineSizeFlow( text:string, flowWidth:number ) => cc.math.Dimension
+### getLineSizeFlow( text:string, flowWidth:number ) : cc.math.Dimension
 
 This method will get a `cc.math.Dimension` object for a string.
 The string won't be divided by line feed characters, so it will give the size of one single line of text.
 The line can flow the string content by setting the flowWidth parameter so that automatic line feed characters will be inserted to calculate the string size.
 
-### getTextSizeFlow( text:string, flowWidth:number ) => cc.math.Dimension
+### getTextSizeFlow( text:string, flowWidth:number ) : cc.math.Dimension
 
 This method will divide the string with line feed characters. For each line, will call `getLineSizeFlow` method, and the resulting text size will be the union of each line size.
 
-### getTextSize( text:string, flowWidth?:number ) => cc.math.Dimension 
+### getTextSize( text:string, flowWidth?:number ) : cc.math.Dimension 
 
 The most general method to get a text size will be by calling this method which will call all the previous methods as needed.
