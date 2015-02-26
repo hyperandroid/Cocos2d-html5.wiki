@@ -44,42 +44,42 @@ interface SystemFontInitializer {
          * @member cc.plugin.font.SystemFontInitializer#style
          * @type {string=}
          */
-        style?: string;
+        style: string;
 
         /**
          * Whether the font will be filled. If not set defaults to false.
          * @member cc.plugin.font.SystemFontInitializer#fill
          * @type {boolean=}
          */
-        fill?: boolean;
+        fill: boolean;
 
         /**
          * Whether the font will be stroked
          * @member cc.plugin.font.SystemFontInitializer#stroke
          * @type {boolean=}
          */
-        stroke?: boolean;
+        stroke: boolean;
 
         /**
          * If the font is stroked, this is the size of the stroke. If not set will default to 1.
          * @member cc.plugin.font.SystemFontInitializer#strokeSize
          * @type {number=}
          */
-        strokeSize?:number;
+        strokeSize:number;
 
         /**
          * If the font is filled, this is a valid canvas fillStyle. If not set defaults to "#000".
          * @member cc.plugin.font.SystemFontInitializer#fillStyle
          * @type {any=}
          */
-        fillStyle?:any;
+        fillStyle:any;
 
         /**
          * If the font is stroked, this is a valid canvas strokeStyle. If not set defaults to "#000".
          * @member cc.plugin.font.SystemFontInitializer#fillStyle
          * @type {any=}
          */
-        strokeStyle?:any;
+        strokeStyle:any;
 
         /**
          * A padding between characters and font texture lines.
@@ -92,7 +92,7 @@ interface SystemFontInitializer {
          * @member cc.plugin.font.SystemFontInitializer#padding
          * @type {number=}
          */
-        padding?:number;
+        padding:number;
     }
 ```
 
@@ -189,3 +189,61 @@ function initialize( resources ) {
 
 ## Drawing text
 
+The font will draw all the characters in a string that have a corresponding character in the `SpriteFont`. When an unknown character is in the string, it will simply be skipped. Won't take any space in text bounds calculation, and won't take any space in the rendering either.
+
+Text should be drawn in the `draw` method of a node. For example:
+
+``` javascript
+/**
+ * @param ctx {cc.render.RenderingContext}
+ */
+node.draw= function( ctx ) {
+    AssetManager.getSpriteFont("arial14").drawText(ctx,text,0,0);
+};
+```
+
+For performance reasons, there three different methods to draw text:
+
+### drawTextLine( ctx {RenderingContext}, text {string}, x {number}, y {number} );
+
+This is the simplest method. It will draw the text in a single line (regardless line feed characters are present) and won't take into account any alignment hints or line flow constraints.
+
+This method is garbage collector safe since it does not build any intermediary object.
+
+### drawTextArray(ctx {RenderingContext}, text {string[]}, x {number}, y {number} ); 
+
+This method draws an array of strings. It calls the `drawTextLine` method for each of the text lines. Each line will be drawn on top of the other, and each line won't be scanned for line feed characters.
+
+This method is garbage collector safe since it does not build any intermediary object.
+
+### drawText( ctx {RenderingContext}, text {string}, x {number}, y {number} );
+
+This methods first of all splits the text with line feed characters, and calls `drawTextArray` with the resulting string array. This method should not be used per frame, since it may incur in too many intermediary string object creation.
+
+### drawTextInRect( ctx:cc.render.RenderingContext, text:string, x:number, y:number, width:number, height:number, halign:number, valign:number );
+
+This method is the most powerful at drawing text. 
+It will split the text with line feed characters, and for each resulting line, it will flow the text across the given rectangle width. It will also honor the horizontal and vertical alignment hints. 
+Calling this method with a different rect, will make the text flow and conform to the new space.
+
+## Getting text size
+
+There are several different methods to get the size of a string if drawn with the `SpriteFont`.
+
+### getStringWidth( text:string ) => number
+
+This method gets the width of a string. Characters not present in the font won't be accounted.
+
+### getLineSizeFlow( text:string, flowWidth:number ) => cc.math.Dimension
+
+This method will get a `cc.math.Dimension` object for a string.
+The string won't be divided by line feed characters, so it will give the size of one single line of text.
+The line can flow the string content by setting the flowWidth parameter so that automatic line feed characters will be inserted to calculate the string size.
+
+### getTextSizeFlow( text:string, flowWidth:number ) => cc.math.Dimension
+
+This method will divide the string with line feed characters. For each line, will call `getLineSizeFlow` method, and the resulting text size will be the union of each line size.
+
+### getTextSize( text:string, flowWidth?:number ) => cc.math.Dimension 
+
+The most general method to get a text size will be by calling this method which will call all the previous methods as needed.
