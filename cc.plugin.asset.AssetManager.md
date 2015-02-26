@@ -28,7 +28,7 @@ load( data       {cc.plugin.loader.LoaderInitializer},
       onError    {cc.plugin.loader.LoaderErrorCallback=} ) {
 ```
 
-See [cc.plugin.loader.Loader](Loader) for more info.
+See [Loader](cc.plugin.loader.Loader) for more info.
 
 The load method, only loads the resources, does not any work on developers behalf.
 
