@@ -28,6 +28,7 @@ director.runScene(
 );
 
 // or
+
 // the preferred way which enforces Transition object 
 // reusability since it is not bounds to a Scene object:
 director.runScene(
@@ -44,10 +45,10 @@ Currently there are two types of transitions:
 
 This transition moves scenes in and out by translating them from 4 different directions:
 
-* TransitionSlideInL  // left
-* TransitionSlideInR  // right
-* TransitionSlideInT  // top
-* TransitionSlideInB  // bottom
+* cc.transition.TransitionSlideInL  // left
+* cc.transition.TransitionSlideInR  // right
+* cc.transition.TransitionSlideInT  // top
+* cc.transition.TransitionSlideInB  // bottom
 
 ### cc.transition.TransitionFade
 
