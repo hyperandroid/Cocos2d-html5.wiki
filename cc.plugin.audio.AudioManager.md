@@ -1,7 +1,7 @@
 # cc.plugin.audio.AudioManager
 
 Cocos2d-html5 audio system, currently only supports WebAudio API.
-You can see a demo of it [here](http://hyperandroid.github.io/Cocos2d-html5/src/test/engine/audio.html).
+[You can see a demo of it here](http://hyperandroid.github.io/Cocos2d-html5/src/test/engine/audio.html).
 
 The `AudioManager`is a simple mechanism to keep a fixed size [`AudioEffect`](cc.plugin.audio.AudioEffect) objects pool, which are the actual sound implementation. Each `AudioEffect` acts as an independent audio channel with convolution, volume, filtering, playback rate and whole playback capabilities.
 
