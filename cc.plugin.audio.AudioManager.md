@@ -1,8 +1,9 @@
 # cc.plugin.audio.AudioManager
 
 Cocos2d-html5 audio system, currently only supports WebAudio API.
+You can see a demo of it [here](http://hyperandroid.github.io/Cocos2d-html5/src/test/engine/audio.html).
 
-The `AudioManager`is a simple mechanism to keep a fixed size [`AudioEffect`](cc.audio.plugin.AudioEffect) objects pool, which are the actual sound implementation. Each `AudioEffect` acts as an independent audio channel with convolution, volume, filtering, playback rate and whole playback capabilities.
+The `AudioManager`is a simple mechanism to keep a fixed size [`AudioEffect`](cc.plugin.audio.AudioEffect) objects pool, which are the actual sound implementation. Each `AudioEffect` acts as an independent audio channel with convolution, volume, filtering, playback rate and whole playback capabilities.
 
 The `AudioManager` differentiates between `AudioEffect` objects and music. There's just one channel for the music, and by default 16 audio channels. The differentiation between music and effects makes sense for memory efficiency purposes. While the `AudioEffect` is a OpenAL in-memory decoded AudioBuffer, the music is an HTMLAudio object and thus, is not decoded to memory, but streamed. 
 The difference is vital. AudioEffects reside in memory, decoded, which may take large chunks of memory, and music is not. It is not uncommon to have a 5 minute background tune for the music which could very likely take 100Mb of main memory. Not a problem for desktop, but definitely not what you want for a mobile.
