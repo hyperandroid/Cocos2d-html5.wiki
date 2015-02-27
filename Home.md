@@ -12,7 +12,7 @@
 * Path
 * Locale
 * RenderingContext
-* Transitions
+* [Transitions](cc.transition.Transition)
 * Scale
   + Scale and Canvas position
   + Scale content
