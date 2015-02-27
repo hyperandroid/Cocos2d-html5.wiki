@@ -1,4 +1,4 @@
-# Cocos2d-html5 wiki!
+# Cocos2d-html5 documentation
 
 * [**Some demos running on V4**](http://hyperandroid.github.io/Cocos2d-html5/src/test/engine/hierarchies.html)
 * [V4 upgrade guide](V3-to-V4-Upgrade-guide)
