@@ -1,6 +1,9 @@
 # Cocos2d-html5 documentation
 
+* [Getting Started](Getting-Started)
+
 * [**Some demos running on V4**](http://hyperandroid.github.io/Cocos2d-html5/src/test/engine/hierarchies.html)
+
 * [V4 upgrade guide](V3-to-V4-Upgrade-guide)
 * [Conventions](Conventions)
 * [Nodes](Nodes)
