@@ -13,7 +13,7 @@
   + [Scene](cc.node.Scene)
   + [Director](cc.node.Director)
 * [Actions](Actions)
-* Path
+* [Path](cc.math.Path)
 * Locale
 * [RenderingContext](cc.render.RenderingContext)
 * [Transitions](cc.transition.Transition)
