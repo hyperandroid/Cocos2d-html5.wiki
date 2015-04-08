@@ -319,5 +319,5 @@ The mesh can be optionally tinted.
         /**
          * Restore a previously saved RenderingContext status.
          */
-        restore() : void;
+        restore();
 ```
