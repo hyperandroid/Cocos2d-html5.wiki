@@ -15,7 +15,7 @@
 * [Actions](Actions)
 * Path
 * Locale
-* RenderingContext
+* [RenderingContext](cc.render.RenderingContext)
 * [Transitions](cc.transition.Transition)
 * Scale
   + Scale and Canvas position
