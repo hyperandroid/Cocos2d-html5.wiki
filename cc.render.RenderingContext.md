@@ -6,9 +6,9 @@ The <code>cc.render.RenderingContext</code> object is an interface which has two
 
 It is fully consistent with how the Canvas rendering works, so results should be visually equivalent. Nonetheless there are some drawing capabilities which are not cross renderer consistent, like tinting or mesh drawing for example.
 
-This is the current [RenderingContext](https://github.com/hyperandroid/Cocos2d-html5/blob/develop/src/render/RenderingContext.ts).
+This is the current [RenderingContext](https://github.com/hyperandroid/Cocos2d-html5/blob/develop/src/render/RenderingContext.ts) implementation.
 
-The drawing capabilities are divided as follows and will apply equally for canvas or webgl renderers unless explicitly stated:
+The drawing capabilities are divided as follows and will apply equally for canvas or WebGL renderers unless explicitly stated:
 
 ## Transformation 
 
