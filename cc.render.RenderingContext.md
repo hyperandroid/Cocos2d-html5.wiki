@@ -154,7 +154,7 @@ Stroke attributes are used to define the stroke poly-line features. The line wid
 
 ### Path fill/stroke commands
 
-The <code>RenderingContext</code> can fill or stroke the path that is being defined by calling the Path construction functions, or an already pre-built <code>cc.math.Path</code> object.
+The <code>RenderingContext</code> can fill or stroke the path that is being defined by calling the Path construction functions, or an already pre-built [[cc.math.Path]] object.
 
 ``` javascript
 
