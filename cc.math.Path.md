@@ -89,17 +89,47 @@ path.beginPath().
 ```
 
 `beginPath()` method will reset all the current path information, discarding all the previously created SubPaths and segments.
+
 `moveTo( x {number}, y {number}, matrix {Float32Array=} )` is used to move the path tracer to the desired position after calling beginPath.
+
 `closePath()` will add a new `cc.math.path.SegmentLine` which closes the path.
 
 The following methods are available for adding segments.
 All segment-adding functions will optionally receive a 3x3 matrix with an affine transformation. If set, the segment points will be transformed by this matrix. This is what the [[RenderingContext|cc.render.RenderingContext]] object does will defining the current path.
 
-`moveTo( x: number, y : number, matrix? : Float32Array )`
-`lineTo( x: number, y : number, matrix? : Float32Array )`
-`rect( x:number, y:number, w:number, h:number, matrix? : Float32Array )`
-`arc( x:number, y:number, radius:number, startAngle:number, endAngle:number, anticlockwise:boolean, matrix?:Float32Array )`
-`quadraticCurveTo( x1:number, y1:number, x2:number, y2:number, matrix?:Float32Array )`
-`bezierCurveTo( x0:number, y0:number, x1:number, y1:number, x2:number, y2:number, matrix?:Float32Array )`
-`catmullRomTo( points:Point[], closed:boolean, tension:number, matrix?:Float32Array )`
-`catmullRomTo( cp0x:number,cp0y:number,cp1x:number,cp1y:number,p1x:number,p1y:number, tension:number, matrix?:Float32Array )`
+`moveTo( x, y, matrix {Float32Array=} )`
+
+`lineTo( x, y, matrix {Float32Array=} )`
+
+`rect( x, y, w, h, matrix {Float32Array=} )`
+
+Arcs are defined by a position, a radius, and starting and ending angle. Arcs will always take the least diff angle between start and end angle values. Hence, the maximum angle an arc will have is 2*Pi radians. If anticlockwise is true, the resulting angle will be the complimentary up to 2*Pi radians. This parameter only makes sense for non closed arcs.
+`arc( x, y, radius, startAngle, endAngle, anticlockwise, matrix {Float32Array=})`
+
+x1,y1 is the curve control point.
+`quadraticCurveTo( x1, y1, x2, y2, matrix {Float32Array=} )`
+
+x0,y0 and x1,y1 are the two curve control points.
+`bezierCurveTo( x0, y0, x1, y1, x2, y2, matrix {Float32Array=} )`
+
+If the tension is not 0.5, this method will define a cardinal spline of the specified tension.
+This method will create as much chained caltmullRom/cardinal spline segments as it can based on the points array length.
+`catmullRomTo( points {Array<cc.math.Point>}, closed {boolean}, tension, matrix {Float32Array=} )`
+
+Similar to the previous method, but this one will create just one catmullRom segment.
+`catmullRomTo( cp0x, cp0x, cp1x, cp1y, p1x, p1y, tension, matrix {Float32Array=} )`
+
+### Getting geometry
+
+The process of creating geometry for a given path is controlled by two methods: `getStrokeGeometry` and `getFillGeometry`. This methods will refer to the Path internal cache values and will return the same geomtry for both operations whenever possible.
+
+If stroking conditions change when `getStrokeGeometry` is called, new geometry will be generated.
+
+This is a cost intensive operation. If the path is dynamically built per frame, calling these methods may severely impact performance. Whenever possible, cache the path object instead of calling the `cc.render.RenderingContext` path creation methods. Also have a look at the [[Shape|cc.math.Shape]] object for caching multiple paths and stroke/fill attributes into one single draw call.
+
+The stroking operations are dependent of line attributes. If the attributes have changed from the previous call, a new stroke geometry will be calculated. Also, if the path has changed by adding new segments, the stroke geometry will as well be recalculated.
+`getStrokeGeometry( attributes {cc.math.path.geometry.StrokeGeometryAttributes=} )`
+
+Get the fill geometry. If the path has changed by adding new segments, the fill geometry will be recalculated.
+`getFillGeometry( )`
+
