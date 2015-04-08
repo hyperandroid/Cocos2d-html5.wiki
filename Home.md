@@ -13,9 +13,10 @@
   + [Scene](cc.node.Scene)
   + [Director](cc.node.Director)
 * [Actions](Actions)
-* [Path](cc.math.Path)
 * Locale
 * [RenderingContext](cc.render.RenderingContext)
+* [Path](cc.math.Path)
+* [Shape](cc.math.Shape)
 * [Transitions](cc.transition.Transition)
 * Scale
   + Scale and Canvas position
